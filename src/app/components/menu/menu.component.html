@@ -1,0 +1,75 @@
+<nav class="bg-gray-100 border-b border-gray-200">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex justify-between items-center py-3">
+
+      <!-- Botón hamburguesa (solo móvil) -->
+      <button
+        (click)="menuOpen = !menuOpen"
+        class="lg:hidden text-gray-700 hover:text-indigo-600 focus:outline-none"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+
+      <!-- Menú en desktop -->
+      <ul class="hidden lg:flex space-x-8 mx-auto">
+        <li><a routerLink="" class="text-gray-700 hover:text-indigo-600 font-medium">Inicio</a></li>
+        <li><a routerLink="autores" class="text-gray-700 hover:text-indigo-600 font-medium">Presentación de autores</a></li>
+        <li><a routerLink="introduccion" class="text-gray-700 hover:text-indigo-600 font-medium">Introducción</a></li>
+        <li><a routerLink="contenidos" class="text-gray-700 hover:text-indigo-600 font-medium">Contenidos</a></li>
+
+        <!-- Submenú en desktop -->
+        <li class="relative group">
+          <button class="text-gray-700 hover:text-indigo-600 font-medium focus:outline-none">
+            Unidad I
+          </button>
+          <ul
+            class="absolute w-96 left-0 mt-2 bg-white border border-gray-200 rounded-lg shadow-lg invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-200 z-10"
+          >
+            <li><a routerLink="unidad1/educacion-desarrollo-sociedad" class="block px-4 py-2 text-gray-700 border-b border-gray-200 hover:bg-indigo-100">Unidad I Educación, Desarrollo y Sociedad</a></li>
+            <li><a routerLink="unidad1/sociedad" class="block px-4 py-2 text-gray-700 border-b border-gray-200 hover:bg-indigo-100">La sociedad y el papel de la educación, funciones de reproducción y transformación de la sociedad</a></li>
+            <li><a routerLink="unidad1/conceptos-desarrollo-educacion" class="block px-4 py-2 text-gray-700 border-b border-gray-200 hover:bg-indigo-100">Conceptos de desarrollo y sus vínculos con la educación (Programa de las Naciones Unidas para el Desarrollo–PNUD, Programa de la CEPAL</a></li>
+            <li><a routerLink="unidad1/papel-educacion" class="block px-4 py-2 text-gray-700 border-b border-gray-200 hover:bg-indigo-100">Papel de la educación en la sociedad como productora y socializadora del conocimiento</a></li>
+            <li><a routerLink="unidad1/politicas-sociales" class="block px-4 py-2 text-gray-700 border-b border-gray-200 hover:bg-indigo-100">Las políticas sociales</a></li>
+            <li><a routerLink="unidad1/politica-educacional" class="block px-4 py-2 text-gray-700 border-b border-gray-200 hover:bg-indigo-100">La política educacional, desafíos y estrategias resultantes de las exigencias de la sociedad</a></li>
+            <li><a routerLink="unidad1/sistema-nacional-educacion" class="block px-4 py-2 text-gray-700 hover:bg-indigo-100">El sistema Nacional de educación, características y estructura en función de los niveles educativos. La segmentación escolar</a></li>
+          </ul>
+        </li>
+
+        <li><a routerLink="unidadII" class="text-gray-700 hover:text-indigo-600 font-medium">Unidad II</a></li>
+        <li><a routerLink="unidadIII" class="text-gray-700 hover:text-indigo-600 font-medium">Unidad III</a></li>
+        <li><a routerLink="unidadIV" class="text-gray-700 hover:text-indigo-600 font-medium">Unidad IV</a></li>
+      </ul>
+    </div>
+
+    <!-- Menú en móvil -->
+    <ul *ngIf="menuOpen" class="lg:hidden flex flex-col space-y-2 mt-2 pb-4 border-t border-gray-200">
+      <li><a routerLink="" class="block px-2 py-1 text-gray-700 hover:text-indigo-600 hover:bg-sky-100">Inicio</a></li>
+      <li><a routerLink="autores" class="block px-2 py-1 text-gray-700 hover:text-indigo-600 hover:bg-sky-100">Presentación de autores</a></li>
+      <li><a routerLink="introduccion" class="block px-2 py-1 text-gray-700 hover:text-indigo-600 hover:bg-sky-100">Introducción</a></li>
+      <li><a routerLink="contenidos" class="block px-2 py-1 text-gray-700 hover:text-indigo-600 hover:bg-sky-100">Contenidos</a></li>
+
+      <!-- Submenú en móvil -->
+      <li>
+        <button (click)="submenuOpen = !submenuOpen" class="w-full text-left px-2 py-1 text-gray-700 hover:text-indigo-600 hover:bg-sky-100">
+          Unidad I
+        </button>
+        <ul *ngIf="submenuOpen" class="ml-4 bg-gray-200 rounded-sm mt-1 space-y-1">
+          <li><a routerLink="unidad1/educacion-desarrollo-sociedad" class="block px-2 py-1 hover:bg-sky-100">Unidad I Educación, Desarrollo y Sociedad</a></li>
+          <li><a routerLink="unidad1/sociedad" class="block px-2 py-1 hover:bg-sky-100">La sociedad y el papel de la educación, funciones de reproducción y transformación de la sociedad</a></li>
+          <li><a routerLink="unidad1/conceptos-desarrollo-educacion" class="block px-2 py-1 hover:bg-sky-100">Conceptos de desarrollo y sus vínculos con la educación (Programa de las Naciones Unidas para el Desarrollo–PNUD, Programa de la CEPAL</a></li>
+          <li><a routerLink="unidad1/papel-educacion" class="block px-2 py-1 hover:bg-sky-100">Papel de la educación en la sociedad como productora y socializadora del conocimiento.</a></li>
+          <li><a routerLink="unidad1/politicas-sociales" class="block px-2 py-1 hover:bg-sky-100">Las políticas sociales</a></li>
+          <li><a routerLink="unidad1/politica-educacional" class="block px-2 py-1 hover:bg-sky-100">La política educacional, desafíos y estrategias resultantes de las exigencias de la sociedad</a></li>
+          <li><a routerLink="unidad1/sistema-nacional-educacion" class="block px-2 py-1 hover:bg-sky-100">El sistema Nacional de educación, características y estructura en función de los niveles educativos. La segmentación escolarn</a></li>
+        </ul>
+      </li>
+
+      <li><a routerLink="unidadII" class="block px-2 py-1 text-gray-700 hover:text-indigo-600  hover:bg-sky-100">Unidad II</a></li>
+      <li><a routerLink="unidadIII" class="block px-2 py-1 text-gray-700 hover:text-indigo-600 hover:bg-sky-100">Unidad III</a></li>
+      <li><a routerLink="unidadIV" class="block px-2 py-1 text-gray-700 hover:text-indigo-600 hover:bg-sky-100">Unidad IV</a></li>
+    </ul>
+  </div>
+</nav>

@@ -1,1 +1,18 @@
 /* You can add global styles to this file, and also import other style files */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-color: #B7340F; /* Indigo-600 */
+  --secondary-color: #6B7280; /* Gray-500 */
+  --background-color: #F9FAFB; /* Gray-50 */
+  --text-color: #111827; /* Gray-900 */
+}
+
+.bg-primary {
+  background-color: var(--primary-color);
+}
+.text-primary {
+  color: var(--primary-color);
+}
